@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { FolderKanban, ListTodo, LogOut } from "lucide-react";
+import { FolderKanban, ListTodo, LogOut, Users } from "lucide-react";
 
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { href: "/projects", label: "Projects", icon: FolderKanban },
   { href: "/tasks", label: "Tasks", icon: ListTodo },
+  { href: "/users", label: "Users", icon: Users, adminOnly: true },
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -40,7 +41,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="text-xs text-muted-foreground">Project Management</div>
         </div>
         <nav className="flex-1 p-2 space-y-1">
-          {navItems.map((item) => {
+          {navItems
+            .filter((item) => !item.adminOnly || user.role === "admin")
+            .map((item) => {
             const active = pathname.startsWith(item.href);
             const Icon = item.icon;
             return (

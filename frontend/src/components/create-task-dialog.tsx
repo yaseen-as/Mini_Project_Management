@@ -43,8 +43,8 @@ type FormValues = z.infer<typeof schema>;
 export function CreateTaskDialog() {
   const [open, setOpen] = useState(false);
   const create = useCreateTask();
-  const projects = useProjects({ size: 200 });
-  const users = useUsers(1, 200);
+  const projects = useProjects({ size: 100 });
+  const users = useUsers(1, 100);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),

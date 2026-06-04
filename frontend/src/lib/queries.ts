@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import type { Page, Project, Task, TaskStatus, User } from "@/types/api";
+import type { Page, Project, Task, TaskStatus, User, UserRole } from "@/types/api";
 
 export function useUsers(page = 1, size = 100) {
   return useQuery({
@@ -9,6 +9,22 @@ export function useUsers(page = 1, size = 100) {
       const { data } = await api.get<Page<User>>("/api/v1/users", { params: { page, size } });
       return data;
     },
+  });
+}
+
+export function useCreateUser() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (payload: {
+      name: string;
+      email: string;
+      password: string;
+      role: UserRole;
+    }) => {
+      const { data } = await api.post<User>("/api/v1/users", payload);
+      return data;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["users"] }),
   });
 }
 

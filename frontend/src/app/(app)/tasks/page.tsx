@@ -54,8 +54,8 @@ export default function TasksPage() {
     [projectId, status, assignee]
   );
 
-  const projects = useProjects({ size: 200 });
-  const users = useUsers(1, 200);
+  const projects = useProjects({ size: 100 });
+  const users = useUsers(1, 100);
   const tasks = useTasks(filters);
   const updateStatus = useUpdateTaskStatus();
 

@@ -8,6 +8,7 @@ from typing import Sequence, Union
 
 import sqlalchemy as sa
 from alembic import op
+from sqlalchemy.dialects import postgresql
 from passlib.context import CryptContext
 
 from app.core.config import settings
@@ -21,8 +22,12 @@ _pwd = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 
 def upgrade() -> None:
-    user_role = sa.Enum("admin", "developer", name="user_role")
-    task_status = sa.Enum("todo", "in_progress", "done", name="task_status")
+    user_role = postgresql.ENUM(
+        "admin", "developer", name="user_role", create_type=False
+    )
+    task_status = postgresql.ENUM(
+        "todo", "in_progress", "done", name="task_status", create_type=False
+    )
     user_role.create(op.get_bind(), checkfirst=True)
     task_status.create(op.get_bind(), checkfirst=True)
 

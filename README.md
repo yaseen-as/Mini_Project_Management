@@ -229,8 +229,6 @@ Covers:
 ```
 PMS/
 ├── README.md                     ← you are here
-├── plan.md                       project plan
-├── CLAUDE.md                     execution playbook for Claude-driven work
 ├── docker-compose.yml
 ├── docs/
 │   ├── er-diagram.md
