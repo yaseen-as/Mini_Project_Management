@@ -1,7 +1,7 @@
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.models import Task, TaskStatus
+from app.models import Task, TaskStatus, project_members
 
 
 class TaskRepo:
@@ -18,9 +18,20 @@ class TaskRepo:
         project_id: int | None,
         status: TaskStatus | None,
         assigned_to: int | None,
+        member_user_id: int | None = None,
     ) -> tuple[list[Task], int]:
         base = select(Task)
-        count_q = select(func.count(Task.id))
+        count_q = select(func.count(func.distinct(Task.id)))
+        # member_user_id restricts tasks to projects that user belongs to.
+        # Leave it None for admins, who can see every task.
+        if member_user_id is not None:
+            join_cond = project_members.c.project_id == Task.project_id
+            base = base.join(project_members, join_cond).where(
+                project_members.c.user_id == member_user_id
+            )
+            count_q = count_q.join(project_members, join_cond).where(
+                project_members.c.user_id == member_user_id
+            )
         if project_id is not None:
             base = base.where(Task.project_id == project_id)
             count_q = count_q.where(Task.project_id == project_id)

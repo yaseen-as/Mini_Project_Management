@@ -90,13 +90,13 @@
       "name": "Projects",
       "item": [
         {
-          "name": "Create project",
+          "name": "Create project (admin only)",
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Website revamp\",\n  \"description\": \"Q3 marketing refresh\"\n}"
+              "raw": "{\n  \"name\": \"Website revamp\",\n  \"description\": \"Q3 marketing refresh\",\n  \"member_ids\": [2]\n}"
             },
             "url": { "raw": "{{baseUrl}}/api/v1/projects", "host": ["{{baseUrl}}"], "path": ["api", "v1", "projects"] }
           },

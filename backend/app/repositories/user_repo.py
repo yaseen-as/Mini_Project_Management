@@ -11,6 +11,13 @@ class UserRepo:
     def get(self, user_id: int) -> User | None:
         return self.db.get(User, user_id)
 
+    def get_many(self, user_ids: list[int]) -> list[User]:
+        if not user_ids:
+            return []
+        return list(
+            self.db.execute(select(User).where(User.id.in_(user_ids))).scalars().all()
+        )
+
     def get_by_email(self, email: str) -> User | None:
         return self.db.execute(select(User).where(User.email == email)).scalar_one_or_none()
 

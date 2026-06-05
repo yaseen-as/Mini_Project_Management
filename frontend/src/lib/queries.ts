@@ -44,7 +44,11 @@ export function useProjects(params: { page?: number; size?: number; q?: string }
 export function useCreateProject() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (payload: { name: string; description?: string }) => {
+    mutationFn: async (payload: {
+      name: string;
+      description?: string;
+      member_ids?: number[];
+    }) => {
       const { data } = await api.post<Project>("/api/v1/projects", payload);
       return data;
     },

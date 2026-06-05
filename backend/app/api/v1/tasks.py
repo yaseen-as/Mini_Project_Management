@@ -30,9 +30,11 @@ def list_tasks(
     status_: TaskStatus | None = Query(None, alias="status"),
     assigned_to: int | None = Query(None),
     db: Session = Depends(get_db),
-    _: User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ) -> Page[TaskOut]:
-    items, total = TaskService(db).list(page, size, project_id, status_, assigned_to)
+    items, total = TaskService(db).list(
+        page, size, project_id, status_, assigned_to, current_user
+    )
     return Page[TaskOut](
         items=[TaskOut.model_validate(t) for t in items],
         total=total,

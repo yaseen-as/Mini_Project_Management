@@ -16,7 +16,7 @@ router = APIRouter(prefix="/projects", tags=["projects"])
 def create_project(
     payload: ProjectCreate,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(require_admin),
 ) -> ProjectOut:
     project = ProjectService(db).create(payload, current_user)
     return ProjectOut.model_validate(project)
@@ -28,9 +28,9 @@ def list_projects(
     size: int = Query(20, ge=1, le=100),
     q: str | None = Query(None, description="Search in name/description"),
     db: Session = Depends(get_db),
-    _: User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ) -> Page[ProjectOut]:
-    items, total = ProjectService(db).list(page, size, q)
+    items, total = ProjectService(db).list(page, size, q, current_user)
     return Page[ProjectOut](
         items=[ProjectOut.model_validate(p) for p in items],
         total=total,

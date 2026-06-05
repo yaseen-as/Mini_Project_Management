@@ -16,6 +16,7 @@ export interface Project {
   description: string | null;
   created_by: number;
   created_at: string;
+  member_ids: number[];
 }
 
 export interface Task {

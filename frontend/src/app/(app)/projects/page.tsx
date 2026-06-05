@@ -39,9 +39,9 @@ export default function ProjectsPage() {
       <div className="flex items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold">Projects</h1>
-          <p className="text-sm text-muted-foreground">All projects in the workspace.</p>
+          <p className="text-sm text-muted-foreground">Projects you have access to.</p>
         </div>
-        <CreateProjectDialog />
+        {user?.role === "admin" && <CreateProjectDialog />}
       </div>
 
       <div className="flex items-center gap-2">
@@ -60,6 +60,7 @@ export default function ProjectsPage() {
               <TableHead className="w-16">#</TableHead>
               <TableHead>Name</TableHead>
               <TableHead>Description</TableHead>
+              <TableHead className="w-24">Members</TableHead>
               <TableHead>Created</TableHead>
               <TableHead className="w-24" />
             </TableRow>
@@ -67,14 +68,14 @@ export default function ProjectsPage() {
           <TableBody>
             {isLoading && (
               <TableRow>
-                <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
+                <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
                   Loading…
                 </TableCell>
               </TableRow>
             )}
             {!isLoading && data?.items.length === 0 && (
               <TableRow>
-                <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
+                <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
                   No projects yet. Create your first one.
                 </TableCell>
               </TableRow>
@@ -85,6 +86,9 @@ export default function ProjectsPage() {
                 <TableCell className="font-medium">{p.name}</TableCell>
                 <TableCell className="text-muted-foreground max-w-md truncate">
                   {p.description || "—"}
+                </TableCell>
+                <TableCell className="text-muted-foreground">
+                  {p.member_ids?.length ?? 0}
                 </TableCell>
                 <TableCell className="text-muted-foreground">
                   {new Date(p.created_at).toLocaleDateString()}

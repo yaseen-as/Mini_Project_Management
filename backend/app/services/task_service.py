@@ -65,11 +65,15 @@ class TaskService:
         project_id: int | None,
         status: TaskStatus | None,
         assigned_to: int | None,
+        current_user: User,
     ) -> tuple[list[Task], int]:
+        # Admins see every task; developers see only tasks in their projects.
+        member_user_id = None if current_user.role == UserRole.admin else current_user.id
         return self.tasks.list(
             offset=(page - 1) * size,
             limit=size,
             project_id=project_id,
             status=status,
             assigned_to=assigned_to,
+            member_user_id=member_user_id,
         )
